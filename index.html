@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bit — Bitcoin, Made Clear</title>
+    <meta
+      name="description"
+      content="One Bit is one-millionth of a Bitcoin."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f5c451'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia' font-size='32' font-weight='bold' fill='%23fff1a6'%3EB%3C/text%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --gold: #f5c451;
+        --gold-light: #fff1a6;
+        --gold-deep: #9a5b10;
+        --ink: #070b16;
+        --navy: #11182d;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        color: #fff;
+        background:
+          radial-gradient(circle at 50% 46%, rgba(44, 59, 118, 0.28), transparent 24rem),
+          linear-gradient(145deg, #090d1d 0%, #11182c 58%, #080b16 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.18;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        background-size: 44px 44px;
+        mask-image: radial-gradient(circle, black 15%, transparent 72%);
+      }
+
+      main {
+        width: min(1180px, calc(100% - 40px));
+        min-height: 100vh;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(300px, 0.85fr) minmax(420px, 1.15fr);
+        align-items: center;
+        gap: clamp(30px, 7vw, 100px);
+        position: relative;
+        z-index: 1;
+      }
+
+      .copy {
+        max-width: 510px;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 22px;
+        color: var(--gold-light);
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 34px;
+        height: 2px;
+        background: var(--gold);
+        box-shadow: 0 0 12px rgba(245, 196, 81, 0.8);
+      }
+
+      h1 {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(4.5rem, 9vw, 8.5rem);
+        line-height: 0.82;
+        letter-spacing: -0.07em;
+      }
+
+      h1 span {
+        display: block;
+        color: var(--gold);
+        text-shadow: 0 8px 40px rgba(245, 196, 81, 0.16);
+      }
+
+      .equation {
+        margin: 30px 0 0;
+        color: #d8dbea;
+        font-size: clamp(1.05rem, 2vw, 1.28rem);
+        line-height: 1.7;
+      }
+
+      .equation strong {
+        color: #fff;
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 22px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 800;
+        background: rgba(255, 255, 255, 0.04);
+      }
+
+      .button.primary {
+        border-color: var(--gold);
+        color: #171006;
+        background: linear-gradient(135deg, #ffe99a, #e7a92e);
+        box-shadow: 0 12px 34px rgba(205, 145, 33, 0.18);
+      }
+
+      .coin-stage {
+        min-height: 620px;
+        display: grid;
+        place-items: center;
+        perspective: 1200px;
+      }
+
+      .coin {
+        position: relative;
+        width: min(32vw, 520px);
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        transform: rotateX(4deg) rotateY(-13deg) rotateZ(-6deg);
+        background:
+          radial-gradient(circle at 38% 28%, #fff8bd 0 2%, transparent 3%),
+          radial-gradient(circle at 50% 50%, #f9d66d 0 56%, #d79a29 72%, #6e3e09 100%);
+        border: clamp(7px, 0.8vw, 12px) solid #edb73f;
+        box-shadow:
+          18px 28px 0 #754609,
+          26px 38px 56px rgba(0, 0, 0, 0.78),
+          inset 0 0 0 7px #ffe99a,
+          inset 0 0 0 10px #b86e14,
+          inset 0 0 38px rgba(255, 247, 174, 0.75);
+        animation: float 5s ease-in-out infinite;
+      }
+
+      .coin::before,
+      .coin::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        pointer-events: none;
+      }
+
+      .coin::before {
+        inset: 7%;
+        border: 3px solid rgba(104, 58, 5, 0.75);
+        box-shadow:
+          inset 0 0 0 3px rgba(255, 241, 164, 0.72),
+          0 0 0 5px rgba(169, 104, 16, 0.4);
+        background:
+          repeating-conic-gradient(
+            from 0deg,
+            transparent 0deg 3deg,
+            rgba(116, 68, 10, 0.38) 3deg 4deg
+          );
+        mask: radial-gradient(circle, transparent 0 54%, black 55%);
+      }
+
+      .coin::after {
+        inset: 15%;
+        border: 2px dashed rgba(113, 65, 8, 0.7);
+        box-shadow: inset 0 0 30px rgba(255, 234, 145, 0.38);
+      }
+
+      .coin-mark {
+        position: relative;
+        z-index: 2;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(9rem, 14vw, 15rem);
+        line-height: 1;
+        font-weight: 900;
+        letter-spacing: -0.12em;
+        color: #fff1a1;
+        -webkit-text-stroke: clamp(2px, 0.25vw, 4px) #ad7115;
+        text-shadow:
+          4px 5px 0 #b46e11,
+          8px 9px 0 #7d4707,
+          12px 16px 18px rgba(93, 46, 3, 0.5);
+      }
+
+      .coin-mark::before,
+      .coin-mark::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        width: 16%;
+        height: 132%;
+        top: -16%;
+        transform: translateX(-50%);
+        background:
+          repeating-linear-gradient(
+            90deg,
+            rgba(102, 57, 5, 0.9) 0 2px,
+            rgba(255, 241, 157, 0.72) 2px 5px
+          );
+        border: 2px solid #a26710;
+        z-index: -1;
+      }
+
+      .coin-mark::after {
+        transform: translateX(-50%) rotate(90deg);
+      }
+
+      .coin-text {
+        position: absolute;
+        z-index: 3;
+        bottom: 8.5%;
+        font-size: clamp(0.58rem, 1vw, 0.82rem);
+        font-weight: 900;
+        letter-spacing: 0.42em;
+        text-transform: uppercase;
+        color: #70420a;
+      }
+
+      @keyframes float {
+        0%, 100% {
+          transform: rotateX(4deg) rotateY(-13deg) rotateZ(-6deg) translateY(0);
+        }
+        50% {
+          transform: rotateX(2deg) rotateY(-9deg) rotateZ(-4deg) translateY(-14px);
+        }
+      }
+
+      @media (max-width: 800px) {
+        main {
+          grid-template-columns: 1fr;
+          gap: 10px;
+          padding: 64px 0 30px;
+          text-align: center;
+        }
+
+        .copy {
+          margin: 0 auto;
+        }
+
+        .eyebrow {
+          justify-content: center;
+        }
+
+        .actions {
+          justify-content: center;
+        }
+
+        .coin-stage {
+          min-height: 390px;
+          order: -1;
+        }
+
+        .coin {
+          width: min(68vw, 360px);
+        }
+
+        h1 {
+          font-size: clamp(4.2rem, 18vw, 7rem);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .coin {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="copy" aria-labelledby="title">
+        <p class="eyebrow">Bitcoin’s smallest story</p>
+        <h1 id="title">Meet <span>Bit.</span></h1>
+        <p class="equation">
+          <strong>1,000,000 Bits</strong> equal<br />
+          <strong>1 Bitcoin</strong>.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#learn">Learn the basics</a>
+          <a class="button" href="https://bitcoin.org/" target="_blank" rel="noreferrer">Bitcoin.org</a>
+        </div>
+      </section>
+
+      <section class="coin-stage" id="learn" aria-label="A golden Bit coin">
+        <div class="coin" role="img" aria-label="Golden coin with the word Bit">
+          <span class="coin-mark">Bit</span>
+          <span class="coin-text">Decentralized</span>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
